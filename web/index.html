@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lost and Found</title>
+  <!-- All the styles are in style.css and all the actions are in app.js -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>Lost &amp; Found</h1>
+        <p class="tagline">Found something? Lost something? Let's connect you.</p>
+      </div>
+      <!-- Shows if MySQL is connected -->
+      <div id="dbStatus" class="status checking">Checking database...</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- The three tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="found" role="tab">I found an item</button>
+      <button class="tab" data-tab="lost" role="tab">I lost an item</button>
+      <button class="tab" data-tab="all" role="tab">All found items (Admin)</button>
+    </nav>
+
+    <!-- TAB 1: Finder -->
+    <section id="tab-found" class="panel">
+      <h2>I found an item</h2>
+      <p class="hint">Fill in your details so the owner can contact you.</p>
+
+      <form id="foundForm" novalidate>
+        <div class="grid">
+          <label>Your name
+            <input name="finderName" required maxlength="100" placeholder="e.g. Ravi">
+          </label>
+          <label>Phone number
+            <input name="phone" required inputmode="numeric" maxlength="10" placeholder="10 digits">
+          </label>
+          <label>Email
+            <input name="email" type="email" required maxlength="100" placeholder="name@mail.com">
+          </label>
+          <label>Item name
+            <input name="itemName" required maxlength="100" placeholder="e.g. Wallet">
+          </label>
+          <label>Item colour
+            <input name="colour" required maxlength="100" placeholder="e.g. Black">
+          </label>
+          <label>Where was it found? <span class="optional">(optional)</span>
+            <input name="location" maxlength="200" placeholder="e.g. Bus stand">
+          </label>
+        </div>
+        <button type="submit" class="btn">Save found item</button>
+      </form>
+      <div id="foundMsg" class="msg" hidden></div>
+    </section>
+
+    <!-- TAB 2: Owner -->
+    <section id="tab-lost" class="panel" hidden>
+      <h2>I lost an item</h2>
+      <p class="hint">Tell us what you lost. We will search the found items.</p>
+
+      <form id="lostForm" novalidate>
+        <div class="grid">
+          <label>Lost item name
+            <input name="itemName" required maxlength="100" placeholder="e.g. Wallet">
+          </label>
+          <label>Item colour
+            <input name="colour" required maxlength="100" placeholder="e.g. Black">
+          </label>
+        </div>
+        <button type="submit" class="btn">Search</button>
+      </form>
+
+      <div id="lostMsg" class="msg" hidden></div>
+      <div id="lostResults" class="cards"></div>
+    </section>
+
+    <!-- TAB 3: All items (admin password needed) -->
+    <section id="tab-all" class="panel" hidden>
+      <h2>All found items <span class="badge">Admin only</span></h2>
+
+      <!-- Locked: ask for the admin password -->
+      <form id="adminForm" novalidate>
+        <p class="hint">Enter the admin password to view all found items.</p>
+        <div class="grid one">
+          <label>Admin password
+            <input name="password" type="password" autocomplete="off" required>
+          </label>
+        </div>
+        <button type="submit" class="btn">Unlock</button>
+      </form>
+
+      <!-- Unlocked: the table -->
+      <div id="adminView" hidden>
+        <div class="row">
+          <span class="hint">You are viewing as admin.</span>
+          <span>
+            <button id="refreshBtn" class="btn small ghost" type="button">Refresh</button>
+            <button id="lockBtn" class="btn small ghost" type="button">Lock</button>
+          </span>
+        </div>
+        <div class="table-wrap">
+          <table id="allTable" hidden>
+            <thead>
+              <tr>
+                <th>No</th><th>Item</th><th>Colour</th><th>Location</th>
+                <th>Finder</th><th>Phone</th><th>Email</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="allMsg" class="msg" hidden></div>
+    </section>
+
+  </main>
+
+  <footer class="wrap foot">Lost &amp; Found &middot; Java + MySQL</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
