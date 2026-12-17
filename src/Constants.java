@@ -17,7 +17,7 @@ public class Constants {
     public static final String DB_URL = "jdbc:mysql://localhost:3306/" + DB_NAME + DB_OPTIONS;
 
     // Admin password (only the admin can view all found items)
-    public static final String ADMIN_PASSWORD = "LostFound@admin";
+    public static final String ADMIN_PASSWORD = "admin@123";
 
     // Web page settings
     public static final int WEB_PORT = 8080;
