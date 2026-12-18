@@ -10,14 +10,16 @@ A Java project with a console version and a web version backed by MySQL.
 
 ## Configuration
 
-Settings are in `src/Constants.java`. Compile again after changing them.
+Secrets are stored in a `.env` file in the project folder. Copy `.env.example` to `.env` if it is missing, then edit it. No recompile is needed after changing it; just restart the program.
 
-| Setting | Value |
+| Setting in `.env` | Value |
 |---|---|
 | `ADMIN_PASSWORD` | your own admin password |
-| MySQL user | `root` |
+| `DB_USER` | MySQL user (for example `root`) |
 | `DB_PASSWORD` | your own MySQL password |
-| Database | `LostFound` (created automatically, with its tables) |
+| `DB_NAME` | database name (default `LostFound`, created automatically) |
+
+`.env` is listed in `.gitignore`, so it is never committed. Do not share it.
 
 Only the admin can view all found items. Owners can search for their own lost item without the password.
 
@@ -90,4 +92,4 @@ The green or red badge at the top shows whether MySQL is connected.
 
 - Always run commands from the `LostAndFound` folder, not from inside `src`.
 - The password is checked by the Java server, not stored in the web page code.
-- If the MySQL password is wrong, change `DB_PASSWORD` in `src/Constants.java` and compile again.
+- If the MySQL password is wrong, change `DB_PASSWORD` in `.env` and restart the program.

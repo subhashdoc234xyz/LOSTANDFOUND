@@ -1,0 +1,16 @@
+# Secrets
+.env
+
+# Build output
+out/
+*.class
+
+# MySQL driver jar
+lib/*.jar
+
+# Runtime data
+data/*.txt
+
+# OS / editor files
+.DS_Store
+Thumbs.db

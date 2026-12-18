@@ -1,5 +1,5 @@
 // AdminAuth.java - checks the admin password.
-// The password itself is saved in Constants.java (ADMIN_PASSWORD).
+// The password itself is read from the .env file (ADMIN_PASSWORD).
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
